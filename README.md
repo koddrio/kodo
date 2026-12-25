@@ -6,6 +6,21 @@ clients, domains, backups, staging, deploys and SSH keys through the
 
 ## Install
 
+Download the binary for your system from the
+[latest release](https://github.com/koddrio/kodo/releases/latest). On Linux:
+
+```
+curl -fsSL -o kodo https://github.com/koddrio/kodo/releases/latest/download/kodo-linux-amd64
+chmod +x kodo
+sudo mv kodo /usr/local/bin/
+```
+
+The other binaries are `kodo-linux-arm64`, `kodo-darwin-arm64`,
+`kodo-darwin-amd64` and `kodo-windows-amd64.exe`. `checksums.txt` in the
+release has the SHA-256 of each.
+
+Or build it with Go 1.22 or later:
+
 ```
 go install github.com/koddrio/kodo@latest
 ```
@@ -33,6 +48,10 @@ kodo backups create shop.example.org --name "Before the redesign"
 kodo logs shop.example.org php-errors.log --follow
 kodo wp shop.example.org plugin list
 ```
+
+`kodo ssh` and `kodo wp` run the `ssh` on your machine, so one of your SSH keys
+must be added first, with `kodo ssh-keys add`. To sign in with a particular
+key, give it before the site: `kodo wp -i ~/keys/ci shop.example.org plugin list`.
 
 A site is its ID or any of its domains. `kodo help` lists every command, and
 `kodo <command> --help` lists a command's flags.

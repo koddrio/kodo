@@ -4,10 +4,24 @@ package main
 import (
 	"fmt"
 	"os"
+	"runtime/debug"
 	"strings"
 )
 
 var version = "dev"
+
+// buildVersion is the version a release was built with, or the one go install
+// fetched, or "dev" for a build from a working copy.
+func buildVersion() string {
+	if version != "dev" {
+		return version
+	}
+	info, ok := debug.ReadBuildInfo()
+	if ok && info.Main.Version != "" && info.Main.Version != "(devel)" {
+		return info.Main.Version
+	}
+	return version
+}
 
 // A command as the user types it, and what runs it.
 type command struct {
@@ -85,8 +99,8 @@ var commands = []command{
 	{"ssh-keys add", "<public key or file>", nil, []string{"site", "label"}, sshKeysAdd},
 	{"ssh-keys remove", "<key>", nil, []string{"site"}, sshKeysRemove},
 
-	{"ssh", "<site> [command ...]", nil, nil, nil},
-	{"wp", "<site> [arguments ...]", nil, nil, nil},
+	{"ssh", "[-i <key file>] <site> [command ...]", nil, nil, nil},
+	{"wp", "[-i <key file>] <site> [arguments ...]", nil, nil, nil},
 }
 
 func main() {
@@ -99,7 +113,7 @@ func run(args []string) int {
 		return 0
 	}
 	if args[0] == "version" || args[0] == "--version" {
-		fmt.Println("kodo " + version)
+		fmt.Println("kodo " + buildVersion())
 		return 0
 	}
 	// These hand everything after the site to the remote shell, flags included.
@@ -191,17 +205,4 @@ func usage() {
 	fmt.Println("  --no-wait   return as soon as the work has started")
 	fmt.Println()
 	fmt.Println("kodo <command> --help lists a command's own flags.")
-}
-
-func printFlags(cmd *command) {
-	if len(cmd.bools) == 0 && len(cmd.values) == 0 {
-		return
-	}
-	fmt.Println("Flags:")
-	for _, name := range cmd.bools {
-		fmt.Println("  --" + name)
-	}
-	for _, name := range cmd.values {
-		fmt.Println("  --" + name + " <value>")
-	}
 }
