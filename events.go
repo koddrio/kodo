@@ -72,3 +72,18 @@ func start(c *ctx, method, path string, body any) (map[string]any, error) {
 	}
 	return follow(c, started)
 }
+
+// followChange waits for a change that was saved as the API answered and
+// reaches the site later: the answer's "event" is the one to follow. A
+// change the containers need nothing for has none, and is done already.
+func followChange(c *ctx, answer map[string]any) error {
+	if answer["event"] == nil {
+		return nil
+	}
+	started, err := c.api.get("/events/" + str(answer["event"]) + "/")
+	if err != nil {
+		return err
+	}
+	_, err = followEvents(c, started, false)
+	return err
+}

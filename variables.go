@@ -50,6 +50,9 @@ func variablesSet(c *ctx) error {
 	if err != nil {
 		return err
 	}
+	if err := followChange(c, variable); err != nil {
+		return err
+	}
 	if asJSON {
 		return printJSON(variable)
 	}
@@ -64,6 +67,9 @@ func variablesRemove(c *ctx) error {
 	key := variableKey(c, c.args[1])
 	removed, err := c.api.do("DELETE", sitePath(c.args[0], "variables/"+url.PathEscape(key)+"/"), nil)
 	if err != nil {
+		return err
+	}
+	if err := followChange(c, removed); err != nil {
 		return err
 	}
 	if asJSON {
