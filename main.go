@@ -45,6 +45,14 @@ var commands = []command{
 	{"clients show", "<client>", nil, nil, clientsShow},
 	{"clients rename", "<client> <name>", nil, nil, clientsRename},
 	{"clients delete", "<client>", nil, nil, clientsDelete},
+	{"clients invite", "<client> <email> --role <role>", nil, []string{"role"}, clientsInvite},
+
+	{"users list", "", []string{"pending"}, []string{"client", "role"}, usersList},
+	{"users show", "<user>", nil, nil, usersShow},
+	{"users invite", "<email> --role <role>", nil, []string{"role", "sites"}, usersInvite},
+	{"users set", "<user>", nil, []string{"role", "sites"}, usersSet},
+	{"users resend", "<user>", nil, nil, usersResend},
+	{"users delete", "<user>", nil, nil, usersDelete},
 
 	{"sites list", "", nil, nil, sitesList},
 	{"sites create", "<name> [key=value ...]", nil, []string{"client", "region", "admin-email", "template"}, sitesCreate},

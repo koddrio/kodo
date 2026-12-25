@@ -49,6 +49,7 @@ func printSite(site map[string]any) error {
 	pairs = append(pairs,
 		[2]string{"Staging sites", str(site["staging"])},
 		[2]string{"Tags", str(site["tags"])},
+		[2]string{"Collaborators", str(site["collaborators"])},
 		[2]string{"WordPress", str(site["wordpress"])},
 		[2]string{"Created", str(site["created"])},
 	)
@@ -144,6 +145,23 @@ func sitesShow(c *ctx) error {
 	site, err := c.api.get(sitePath(c.args[0], ""))
 	if err != nil {
 		return err
+	}
+	if !asJSON {
+		// Who the collaborators are, in place of their IDs.
+		ids, _ := site["collaborators"].([]any)
+		named := []any{}
+		for _, id := range ids {
+			user, err := c.api.get("/users/" + str(id) + "/")
+			if err != nil {
+				return err
+			}
+			if str(user["status"]) == "active" {
+				named = append(named, fmt.Sprintf("%s <%s>", str(user["name"]), str(user["email"])))
+			} else {
+				named = append(named, fmt.Sprintf("%s (%s)", str(user["email"]), str(user["status"])))
+			}
+		}
+		site["collaborators"] = named
 	}
 	return printSite(site)
 }

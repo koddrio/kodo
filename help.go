@@ -16,6 +16,22 @@ var flagHelp = map[string][][2]string{
 		{"--admin-email <email>", "email address of the WordPress administrator (default: your own)"},
 		{"--template <template>", "the blueprint to apply: recommended or plain (default: recommended)"},
 	},
+	"clients invite": {
+		{"--role <role>", "client_developer or viewer (required)"},
+	},
+	"users list": {
+		{"--client <client>", "only a client's people, by ID or name. none lists the team"},
+		{"--role <role>", "only the users with this role"},
+		{"--pending", "only the people who haven't accepted their invitation"},
+	},
+	"users invite": {
+		{"--role <role>", "administrator, developer, billing or collaborator (required)"},
+		{"--sites <sites>", "a comma-separated list of the sites a collaborator can access"},
+	},
+	"users set": {
+		{"--role <role>", "the new role"},
+		{"--sites <sites>", "a comma-separated list of the sites a collaborator can access, replacing the list"},
+	},
 	"sites login": {
 		{"--open", "open the link in your browser instead of printing it"},
 	},
