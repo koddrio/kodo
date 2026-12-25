@@ -15,13 +15,19 @@ const eventsEvery = 2 * time.Second
 // printing each event as it arrives. It returns the last event. With
 // --no-wait it returns the first one at once.
 func follow(c *ctx, started map[string]any) (map[string]any, error) {
+	return followEvents(c, started, asJSON)
+}
+
+// followEvents is follow for a command that prints something of its own
+// with --json: it prints the events as JSON only when told to.
+func followEvents(c *ctx, started map[string]any, eventsAsJSON bool) (map[string]any, error) {
 	events := items(started)
 	if len(events) == 0 {
 		return nil, errors.New("the API started the work without saying so")
 	}
 	first := events[0]
 	if c.has("no-wait") {
-		if asJSON {
+		if eventsAsJSON {
 			return first, printJSON(started)
 		}
 		fmt.Fprintf(os.Stderr, "%s. Event %s.\n", str(first["text"]), str(first["id"]))
@@ -37,7 +43,7 @@ func follow(c *ctx, started map[string]any) (map[string]any, error) {
 		last := events[len(events)-1]
 		action := str(last["action"])
 		if strings.HasSuffix(action, ":finished") || strings.HasSuffix(action, ":failed") {
-			if asJSON {
+			if eventsAsJSON {
 				if err := printJSON(map[string]any{"object": "list", "data": events}); err != nil {
 					return nil, err
 				}

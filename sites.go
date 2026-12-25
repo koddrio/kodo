@@ -190,6 +190,17 @@ func sitesSet(c *ctx) error {
 	if err != nil {
 		return err
 	}
+	// The settings are saved. A change the containers need has an event to
+	// follow until the site runs with it; any other is done already.
+	if site["event"] != nil {
+		started, err := c.api.get("/events/" + str(site["event"]) + "/")
+		if err != nil {
+			return err
+		}
+		if _, err := followEvents(c, started, false); err != nil {
+			return err
+		}
+	}
 	return printSite(site)
 }
 
