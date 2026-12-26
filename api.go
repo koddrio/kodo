@@ -120,7 +120,7 @@ func (c *client) list(path string, most int) (map[string]any, error) {
 		}
 		asked := path + separator + "limit=" + strconv.Itoa(limit)
 		if after != "" {
-			asked += "&starting_after=" + url.QueryEscape(after)
+			asked += "&after=" + url.QueryEscape(after)
 		}
 		page, err := c.get(asked)
 		if err != nil {
