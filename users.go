@@ -96,28 +96,22 @@ func usersList(c *ctx) error {
 	if c.has("role") {
 		query.Set("role", c.flag("role"))
 	}
+	if c.has("status") {
+		query.Set("status", c.flag("status"))
+	}
 	path := "/users/"
 	if len(query) > 0 {
 		path += "?" + query.Encode()
 	}
-	list, err := c.api.get(path)
+	list, err := c.api.list(path, 0)
 	if err != nil {
 		return err
 	}
-	// --pending is everyone who has not accepted, whether or not their
-	// invitation has run out.
-	listed := []map[string]any{}
-	for _, user := range items(list) {
-		if c.has("pending") && str(user["status"]) == "active" {
-			continue
-		}
-		listed = append(listed, user)
-	}
 	if asJSON {
-		return printJSON(map[string]any{"object": "list", "data": listed})
+		return printJSON(list)
 	}
 	rows := [][]string{}
-	for _, user := range listed {
+	for _, user := range items(list) {
 		rows = append(rows, []string{
 			str(user["id"]), str(user["email"]), str(user["name"]),
 			str(user["role"]), str(user["client"]), str(user["status"]),

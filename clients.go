@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 	"fmt"
+	"net/url"
 	"strconv"
 	"strings"
 )
@@ -12,16 +13,11 @@ func findClient(c *ctx, given string) (map[string]any, error) {
 	if strings.HasPrefix(given, "client_") {
 		return c.api.get("/clients/" + given + "/")
 	}
-	list, err := c.api.get("/clients/")
+	list, err := c.api.get("/clients/?name=" + url.QueryEscape(given))
 	if err != nil {
 		return nil, err
 	}
-	var found []map[string]any
-	for _, client := range items(list) {
-		if strings.EqualFold(str(client["name"]), given) {
-			found = append(found, client)
-		}
-	}
+	found := items(list)
 	if len(found) == 0 {
 		return nil, fmt.Errorf("no client is named %s", given)
 	}
@@ -48,7 +44,7 @@ func clientsList(c *ctx) error {
 	if err := c.exactly(0); err != nil {
 		return err
 	}
-	list, err := c.api.get("/clients/")
+	list, err := c.api.list("/clients/", 0)
 	if err != nil {
 		return err
 	}

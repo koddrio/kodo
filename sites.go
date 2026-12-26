@@ -78,7 +78,7 @@ func sitesList(c *ctx) error {
 	if err := c.exactly(0); err != nil {
 		return err
 	}
-	list, err := c.api.get("/sites/")
+	list, err := c.api.list("/sites/", 0)
 	if err != nil {
 		return err
 	}

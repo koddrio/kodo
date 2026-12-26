@@ -100,6 +100,48 @@ func (c *client) get(path string) (map[string]any, error) {
 	return c.do("GET", path, nil)
 }
 
+// The most objects the API puts on one page of a list.
+const pageSize = 100
+
+// list reads a list page after page and returns it as one list. With most
+// above zero it stops once it holds that many objects.
+func (c *client) list(path string, most int) (map[string]any, error) {
+	separator := "?"
+	if strings.Contains(path, "?") {
+		separator = "&"
+	}
+	data := []any{}
+	more := false
+	after := ""
+	for {
+		limit := pageSize
+		if most > 0 && most-len(data) < limit {
+			limit = most - len(data)
+		}
+		asked := path + separator + "limit=" + strconv.Itoa(limit)
+		if after != "" {
+			asked += "&starting_after=" + url.QueryEscape(after)
+		}
+		page, err := c.get(asked)
+		if err != nil {
+			return nil, err
+		}
+		found := items(page)
+		for _, item := range found {
+			data = append(data, item)
+		}
+		more = page["has_more"] == true
+		if !more || len(found) == 0 {
+			break
+		}
+		if most > 0 && len(data) >= most {
+			break
+		}
+		after = str(found[len(found)-1]["id"])
+	}
+	return map[string]any{"object": "list", "data": data, "has_more": more}, nil
+}
+
 // items are the objects of a list the API answered.
 func items(list map[string]any) []map[string]any {
 	found := []map[string]any{}

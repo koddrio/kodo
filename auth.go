@@ -82,7 +82,7 @@ func whoami(c *ctx) error {
 		{"Account", str(account["name"])},
 		{"Person", str(user["name"]) + " <" + str(user["email"]) + ">"},
 		{"Role", str(user["role"])},
-		{"API key", str(key["label"]) + " (" + str(key["access"]) + ")"},
+		{"API key", str(key["name"]) + " (" + str(key["access"]) + ")"},
 	})
 	return nil
 }

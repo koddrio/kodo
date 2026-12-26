@@ -30,7 +30,11 @@ func backupsList(c *ctx) error {
 	if err := c.exactly(1); err != nil {
 		return err
 	}
-	list, err := c.api.get(sitePath(c.args[0], "backups/"))
+	most, err := c.limit()
+	if err != nil {
+		return err
+	}
+	list, err := c.api.list(sitePath(c.args[0], "backups/"), most)
 	if err != nil {
 		return err
 	}

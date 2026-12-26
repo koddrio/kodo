@@ -11,7 +11,7 @@ func keysPath(c *ctx, rest string) string {
 	if c.has("site") {
 		return sitePath(c.flag("site"), "ssh-keys/"+rest)
 	}
-	return "/ssh-keys/" + rest
+	return "/users/me/ssh-keys/" + rest
 }
 
 func sshKeysList(c *ctx) error {

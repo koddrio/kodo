@@ -6,6 +6,7 @@ const docsURL = "https://koddrio.com/docs/cli/"
 
 var typeFlag = [2]string{"--type <type>", "full, files or database (default: full)"}
 var copyFlag = [2]string{"--type <type>", "what to copy: full, files or database (required)"}
+var limitFlag = [2]string{"--limit <number>", "the most to list, newest first (default: 100)"}
 var keySiteFlag = [2]string{"--site <site>", "work with the SSH keys of one site instead of your own"}
 
 // What kodo <command> --help says about each of the command's flags.
@@ -22,7 +23,7 @@ var flagHelp = map[string][][2]string{
 	"users list": {
 		{"--client <client>", "only a client's people, by ID or name. none lists the team"},
 		{"--role <role>", "only the users with this role"},
-		{"--pending", "only the people who haven't accepted their invitation"},
+		{"--status <status>", "only the users with this status: active, pending or expired"},
 	},
 	"users invite": {
 		{"--role <role>", "administrator, developer, billing or collaborator (required)"},
@@ -86,6 +87,16 @@ var flagHelp = map[string][][2]string{
 		{"--method <method>", "a request method, for access.log"},
 		{"--slower <seconds>", "only requests or queries that took at least this long"},
 		{"--level <level>", "one of the log's own levels"},
+	},
+	"backups list": {limitFlag},
+	"activity": {
+		{"--site <site>", "only what was done to this site"},
+		{"--client <client>", "only a client's activity, by ID or name. none is what belongs to no client"},
+		{"--user <user>", "only what this user did, by ID or email address"},
+		{"--kind <kind>", "users, health, system or api"},
+		{"--action <action>", "only this action, such as backups.restore"},
+		{"--since <time>", "how far back to go: 15m, 1h, 2d or a timestamp"},
+		limitFlag,
 	},
 	"ssh-keys list": {keySiteFlag},
 	"ssh-keys add": {

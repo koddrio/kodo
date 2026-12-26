@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"strconv"
 	"strings"
 )
 
@@ -119,4 +120,16 @@ func (c *ctx) confirm(question string) bool {
 	line, _ := bufio.NewReader(os.Stdin).ReadString('\n')
 	answer := strings.ToLower(strings.TrimSpace(line))
 	return answer == "y" || answer == "yes"
+}
+
+// limit is what --limit was given: the most a list command prints.
+func (c *ctx) limit() (int, error) {
+	if !c.has("limit") {
+		return pageSize, nil
+	}
+	most, err := strconv.Atoi(c.flag("limit"))
+	if err != nil || most < 1 {
+		return 0, usageError("--limit is a number above zero")
+	}
+	return most, nil
 }

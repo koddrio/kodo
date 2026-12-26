@@ -47,7 +47,7 @@ var commands = []command{
 	{"clients delete", "<client>", nil, nil, clientsDelete},
 	{"clients invite", "<client> <email> --role <role>", nil, []string{"role"}, clientsInvite},
 
-	{"users list", "", []string{"pending"}, []string{"client", "role"}, usersList},
+	{"users list", "", nil, []string{"client", "role", "status"}, usersList},
 	{"users show", "<user>", nil, nil, usersShow},
 	{"users invite", "<email> --role <role>", nil, []string{"role", "sites"}, usersInvite},
 	{"users set", "<user>", nil, []string{"role", "sites"}, usersSet},
@@ -71,7 +71,7 @@ var commands = []command{
 	{"domains set-type", "<site> <domain> <primary|alias|redirect>", nil, nil, domainsSetType},
 	{"domains remove", "<site> <domain>", nil, nil, domainsRemove},
 
-	{"backups list", "<site>", nil, nil, backupsList},
+	{"backups list", "<site>", nil, []string{"limit"}, backupsList},
 	{"backups create", "<site>", nil, []string{"name"}, backupsCreate},
 	{"backups show", "<site> <backup>", nil, nil, backupsShow},
 	{"backups restore", "<site> <backup>", nil, []string{"type"}, backupsRestore},
@@ -101,6 +101,7 @@ var commands = []command{
 
 	{"cache purge", "<site>", nil, nil, cachePurge},
 	{"health", "<site>", nil, nil, healthShow},
+	{"activity", "", nil, []string{"site", "client", "user", "kind", "action", "since", "limit"}, activityList},
 	{"logs", "<site> <log>", []string{"follow"}, []string{"lines", "since", "q", "status", "method", "slower", "level"}, logsRead},
 
 	{"ssh-keys list", "", nil, []string{"site"}, sshKeysList},
