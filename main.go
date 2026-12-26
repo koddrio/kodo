@@ -102,6 +102,7 @@ var commands = []command{
 	{"cache purge", "<site>", nil, nil, cachePurge},
 	{"health", "<site>", nil, nil, healthShow},
 	{"activity", "", nil, []string{"site", "client", "user", "kind", "action", "since", "limit"}, activityList},
+	{"billing", "", nil, []string{"month", "client", "site"}, billingShow},
 	{"logs", "<site> <log>", []string{"follow"}, []string{"lines", "since", "q", "status", "method", "slower", "level"}, logsRead},
 
 	{"ssh-keys list", "", nil, []string{"site"}, sshKeysList},

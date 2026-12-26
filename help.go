@@ -98,6 +98,11 @@ var flagHelp = map[string][][2]string{
 		{"--since <time>", "how far back to go: 15m, 1h, 2d or a timestamp"},
 		limitFlag,
 	},
+	"billing": {
+		{"--month <YYYY-MM>", "the month to show (default: this month)"},
+		{"--client <client>", "only a client's sites, by ID or name. none is the sites with no client"},
+		{"--site <site>", "only this site"},
+	},
 	"ssh-keys list": {keySiteFlag},
 	"ssh-keys add": {
 		keySiteFlag,
