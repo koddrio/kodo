@@ -106,7 +106,7 @@ var commands = []command{
 	{"logs", "<site> <log>", []string{"follow"}, []string{"lines", "since", "q", "status", "method", "slower", "level"}, logsRead},
 
 	{"ssh-keys list", "", nil, []string{"site"}, sshKeysList},
-	{"ssh-keys add", "<public key or file>", nil, []string{"site", "label"}, sshKeysAdd},
+	{"ssh-keys add", "<public key or file>", nil, []string{"site", "name"}, sshKeysAdd},
 	{"ssh-keys remove", "<key>", nil, []string{"site"}, sshKeysRemove},
 
 	{"ssh", "[-i <key file>] <site> [command ...]", nil, nil, nil},

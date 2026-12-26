@@ -106,7 +106,7 @@ var flagHelp = map[string][][2]string{
 	"ssh-keys list": {keySiteFlag},
 	"ssh-keys add": {
 		keySiteFlag,
-		{"--label <label>", "a name for the key (default: the key's comment)"},
+		{"--name <name>", "a name for the key (default: the key's comment)"},
 	},
 	"ssh-keys remove": {keySiteFlag},
 }

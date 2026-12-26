@@ -27,9 +27,9 @@ func sshKeysList(c *ctx) error {
 	}
 	rows := [][]string{}
 	for _, key := range items(list) {
-		rows = append(rows, []string{str(key["id"]), str(key["label"]), str(key["type"]), str(key["fingerprint"]), str(key["used"])})
+		rows = append(rows, []string{str(key["id"]), str(key["name"]), str(key["type"]), str(key["fingerprint"]), str(key["used"])})
 	}
-	table([]string{"ID", "LABEL", "TYPE", "FINGERPRINT", "LAST USED"}, rows)
+	table([]string{"ID", "NAME", "TYPE", "FINGERPRINT", "LAST USED"}, rows)
 	return nil
 }
 
@@ -47,8 +47,8 @@ func sshKeysAdd(c *ctx) error {
 		public = strings.TrimSpace(string(raw))
 	}
 	body := map[string]any{"public_key": public}
-	if c.has("label") {
-		body["label"] = c.flag("label")
+	if c.has("name") {
+		body["name"] = c.flag("name")
 	}
 	key, err := c.api.do("POST", keysPath(c, ""), body)
 	if err != nil {
@@ -57,7 +57,7 @@ func sshKeysAdd(c *ctx) error {
 	if asJSON {
 		return printJSON(key)
 	}
-	fmt.Printf("Added %s, %s.\n", str(key["label"]), str(key["id"]))
+	fmt.Printf("Added %s, %s.\n", str(key["name"]), str(key["id"]))
 	return nil
 }
 
