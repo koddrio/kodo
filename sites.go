@@ -52,8 +52,20 @@ func printSite(site map[string]any) error {
 		[2]string{"Collaborators", str(site["collaborators"])},
 		[2]string{"WordPress", str(site["wordpress.version"])},
 		[2]string{"PHP", str(site["php.version"])},
-		[2]string{"Created", str(site["created"])},
 	)
+	if usage, ok := site["usage"].(map[string]any); ok {
+		days := str(usage["days"])
+		storage := size(usage["storage.max"])
+		if usage["storage.used"] != nil {
+			storage = size(usage["storage.used"]) + " of " + storage
+		}
+		pairs = append(pairs,
+			[2]string{"Storage", storage},
+			[2]string{"Bandwidth", size(usage["http.bandwidth.used"]) + " in " + days + " days"},
+			[2]string{"Visits", str(usage["http.visits"]) + " in " + days + " days"},
+		)
+	}
+	pairs = append(pairs, [2]string{"Created", str(site["created"])})
 	fields(pairs)
 
 	config, _ := site["config"].(map[string]any)
