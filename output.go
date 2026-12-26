@@ -31,8 +31,33 @@ func str(value any) string {
 			parts = append(parts, str(item))
 		}
 		return strings.Join(parts, ", ")
+	case map[string]any:
+		return refName(typed)
 	}
 	return fmt.Sprint(value)
+}
+
+// refName is what a site, client, person or API key named inside something
+// else is called: a staging site after its production site, and someone who
+// has not accepted their invitation by their email.
+func refName(ref map[string]any) string {
+	name := str(ref["name"])
+	if name == "" {
+		name = str(ref["email"])
+	}
+	if name == "" {
+		name = str(ref["id"])
+	}
+	if parent, ok := ref["parent"].(map[string]any); ok {
+		return str(parent["name"]) + " - " + name
+	}
+	return name
+}
+
+// refID is the ID of something named inside something else.
+func refID(value any) string {
+	ref, _ := value.(map[string]any)
+	return str(ref["id"])
 }
 
 func printJSON(value any) error {

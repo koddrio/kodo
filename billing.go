@@ -96,11 +96,7 @@ func billingShow(c *ctx) error {
 	lines, _ := statement["sites"].([]any)
 	for _, each := range lines {
 		line, _ := each.(map[string]any)
-		name := str(line["site_name"])
-		if line["parent"] != nil {
-			name = str(line["parent_name"]) + " - " + name
-		}
-		row := []string{name}
+		row := []string{str(line["site"])}
 		amounts, _ := line["categories"].(map[string]any)
 		for _, category := range categories {
 			row = append(row, money(amounts[category]))

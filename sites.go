@@ -144,7 +144,7 @@ func sitesCreate(c *ctx) error {
 	if asJSON || c.has("no-wait") {
 		return nil
 	}
-	site, err := c.api.get(sitePath(str(last["site"]), ""))
+	site, err := c.api.get(sitePath(refID(last["site"]), ""))
 	if err != nil {
 		return err
 	}
@@ -160,18 +160,15 @@ func sitesShow(c *ctx) error {
 		return err
 	}
 	if !asJSON {
-		// Who the collaborators are, in place of their IDs.
-		ids, _ := site["collaborators"].([]any)
+		// Someone who has not accepted their invitation has no name yet.
+		listed, _ := site["collaborators"].([]any)
 		named := []any{}
-		for _, id := range ids {
-			user, err := c.api.get("/users/" + str(id) + "/")
-			if err != nil {
-				return err
-			}
-			if str(user["status"]) == "active" {
+		for _, each := range listed {
+			user, _ := each.(map[string]any)
+			if user["name"] != nil {
 				named = append(named, fmt.Sprintf("%s <%s>", str(user["name"]), str(user["email"])))
 			} else {
-				named = append(named, fmt.Sprintf("%s (%s)", str(user["email"]), str(user["status"])))
+				named = append(named, fmt.Sprintf("%s (pending)", str(user["email"])))
 			}
 		}
 		site["collaborators"] = named

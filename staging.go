@@ -38,7 +38,7 @@ func stagingCreate(c *ctx) error {
 	if asJSON || c.has("no-wait") {
 		return nil
 	}
-	site, err := c.api.get(sitePath(str(last["site"]), ""))
+	site, err := c.api.get(sitePath(refID(last["site"]), ""))
 	if err != nil {
 		return err
 	}

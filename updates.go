@@ -51,11 +51,7 @@ func updatesList(c *ctx) error {
 	}
 	rows := [][]string{}
 	for _, update := range items(list) {
-		site := str(update["site_name"])
-		if update["parent"] != nil {
-			site = str(update["parent_name"]) + " - " + site
-		}
-		rows = append(rows, []string{site, str(update["title"]), str(update["version"]), str(update["update_version"]), str(update["id"])})
+		rows = append(rows, []string{str(update["site"]), str(update["title"]), str(update["version"]), str(update["update_version"]), str(update["id"])})
 	}
 	table([]string{"SITE", "TITLE", "INSTALLED", "AVAILABLE", "ID"}, rows)
 	return nil

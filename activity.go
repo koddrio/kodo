@@ -80,8 +80,8 @@ func activityList(c *ctx) error {
 	rows := [][]string{}
 	for _, entry := range items(list) {
 		rows = append(rows, []string{
-			str(entry["created"]), str(entry["user_name"]), str(entry["text"]),
-			str(entry["site"]), str(entry["api_key_name"]),
+			str(entry["created"]), str(entry["user"]), str(entry["text"]),
+			str(entry["site"]), str(entry["api_key"]),
 		})
 	}
 	table([]string{"CREATED", "USER", "ACTIVITY", "SITE", "API KEY"}, rows)
