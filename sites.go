@@ -50,8 +50,8 @@ func printSite(site map[string]any) error {
 		[2]string{"Staging sites", str(site["staging"])},
 		[2]string{"Tags", str(site["tags"])},
 		[2]string{"Collaborators", str(site["collaborators"])},
-		[2]string{"WordPress", str(site["wordpress"])},
-		[2]string{"PHP", str(site["php"])},
+		[2]string{"WordPress", str(site["wordpress.version"])},
+		[2]string{"PHP", str(site["php.version"])},
 		[2]string{"Created", str(site["created"])},
 	)
 	fields(pairs)
@@ -91,7 +91,7 @@ func sitesList(c *ctx) error {
 		if site["parent"] != nil {
 			kind = "staging"
 		}
-		rows = append(rows, []string{str(site["domain"]), str(site["name"]), kind, str(site["status"]), str(site["wordpress"]), str(site["php"]), str(site["id"])})
+		rows = append(rows, []string{str(site["domain"]), str(site["name"]), kind, str(site["status"]), str(site["wordpress.version"]), str(site["php.version"]), str(site["id"])})
 	}
 	table([]string{"DOMAIN", "NAME", "KIND", "STATUS", "WORDPRESS", "PHP", "ID"}, rows)
 	return nil
