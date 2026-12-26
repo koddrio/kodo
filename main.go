@@ -96,7 +96,7 @@ var commands = []command{
 	{"deploys deploy", "<site> <build>", nil, nil, deploysDeploy},
 	{"deploys rebuild", "<site> <build>", nil, nil, deploysRebuild},
 
-	{"updates list", "<site>", nil, nil, updatesList},
+	{"updates list", "[site]", nil, []string{"client", "kind", "name"}, updatesList},
 	{"updates apply", "<site> [id ...]", []string{"all"}, nil, updatesApply},
 
 	{"cache purge", "<site>", nil, nil, cachePurge},

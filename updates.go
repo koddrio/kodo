@@ -3,13 +3,46 @@ package main
 import (
 	"errors"
 	"fmt"
+	"net/url"
 )
 
 func updatesList(c *ctx) error {
-	if err := c.exactly(1); err != nil {
-		return err
+	if len(c.args) > 1 {
+		return usageError("give one site, or none for every site")
 	}
-	list, err := c.api.get(sitePath(c.args[0], "updates/"))
+	filtered := c.has("client") || c.has("kind") || c.has("name")
+	if len(c.args) == 1 && filtered {
+		return usageError("--client, --kind and --name work only without a site")
+	}
+	var list map[string]any
+	var err error
+	if len(c.args) == 1 {
+		list, err = c.api.get(sitePath(c.args[0], "updates/"))
+	} else {
+		query := url.Values{}
+		if c.has("client") {
+			if c.flag("client") == "none" {
+				query.Set("client", "none")
+			} else {
+				client, err := findClient(c, c.flag("client"))
+				if err != nil {
+					return err
+				}
+				query.Set("client", str(client["id"]))
+			}
+		}
+		if c.has("kind") {
+			query.Set("kind", c.flag("kind"))
+		}
+		if c.has("name") {
+			query.Set("name", c.flag("name"))
+		}
+		path := "/updates/"
+		if len(query) > 0 {
+			path += "?" + query.Encode()
+		}
+		list, err = c.api.list(path, 0)
+	}
 	if err != nil {
 		return err
 	}
@@ -18,9 +51,13 @@ func updatesList(c *ctx) error {
 	}
 	rows := [][]string{}
 	for _, update := range items(list) {
-		rows = append(rows, []string{str(update["id"]), str(update["title"]), str(update["version"]), str(update["update_version"])})
+		site := str(update["site_name"])
+		if update["parent"] != nil {
+			site = str(update["parent_name"]) + " - " + site
+		}
+		rows = append(rows, []string{site, str(update["title"]), str(update["version"]), str(update["update_version"]), str(update["id"])})
 	}
-	table([]string{"ID", "TITLE", "INSTALLED", "AVAILABLE"}, rows)
+	table([]string{"SITE", "TITLE", "INSTALLED", "AVAILABLE", "ID"}, rows)
 	return nil
 }
 

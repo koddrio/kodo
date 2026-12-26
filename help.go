@@ -75,6 +75,11 @@ var flagHelp = map[string][][2]string{
 	"variables remove": {
 		{"--secret", "remove a secret instead of an environment variable"},
 	},
+	"updates list": {
+		{"--client <client>", "only a client's sites, by ID or name. none is the sites with no client"},
+		{"--kind <kind>", "plugin or theme"},
+		{"--name <name>", "only one plugin or theme, by its slug"},
+	},
 	"updates apply": {
 		{"--all", "apply every available update"},
 	},
