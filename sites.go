@@ -55,10 +55,12 @@ func printSite(site map[string]any) error {
 	)
 	if usage, ok := site["usage"].(map[string]any); ok {
 		days := str(usage["days"])
-		storage := size(usage["storage.max"])
+		// A site not measured yet has used nothing that is known of.
+		used := "0 B"
 		if usage["storage.used"] != nil {
-			storage = size(usage["storage.used"]) + " of " + storage
+			used = size(usage["storage.used"])
 		}
+		storage := used + " of " + size(usage["storage.max"])
 		pairs = append(pairs,
 			[2]string{"Storage", storage},
 			[2]string{"Bandwidth", size(usage["http.bandwidth.used"]) + " in " + days + " days"},
